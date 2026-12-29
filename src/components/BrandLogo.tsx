@@ -1,6 +1,7 @@
 interface BrandLogoProps {
   variant?: 'default' | 'footer';
   size?: number;
+  className?: string;
 }
 
 /**
@@ -8,7 +9,7 @@ interface BrandLogoProps {
  * A graceful central lotus petal / serum droplet framed by two symmetrical
  * botanical leaves — evoking skin radiance, harmony, and clinical precision.
  */
-export function BrandLogo({ variant = 'default', size = 32 }: BrandLogoProps) {
+export function BrandLogo({ variant = 'default', size = 32, className = '' }: BrandLogoProps) {
   const isFooter = variant === 'footer';
 
   return (
@@ -17,7 +18,7 @@ export function BrandLogo({ variant = 'default', size = 32 }: BrandLogoProps) {
       height={size}
       viewBox="0 0 36 36"
       fill="none"
-      className="shrink-0"
+      className={`shrink-0 ${className}`.trim()}
       aria-hidden="true"
     >
       {/* Left embracing petal */}

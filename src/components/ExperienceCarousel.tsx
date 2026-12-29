@@ -153,7 +153,7 @@ export function ExperienceCarousel() {
 
   return (
     <div
-      className="card-elevated relative z-10 w-full aspect-[4/3] rounded-[24px] overflow-hidden border border-[#D8EAE9] dark:border-[#1E3A3F] bg-[#E3F3F2] dark:bg-[#0F2023] group focus-visible:outline-2 focus-visible:outline-[#168A8B]"
+      className="card-elevated relative z-10 w-full aspect-[4/3] rounded-[24px] overflow-hidden border border-[#D8EAE9] dark:border-[#1E3A3F] bg-[#E3F3F2] dark:bg-[#0F2023] group touch-pan-y focus-visible:outline-2 focus-visible:outline-[#168A8B]"
       role="region"
       aria-roledescription="carousel"
       aria-label={
@@ -203,12 +203,12 @@ export function ExperienceCarousel() {
         onClick={goPrev}
         aria-label={lang === 'ar' ? 'الصورة السابقة' : 'Previous photo'}
         title={lang === 'ar' ? 'السابقة' : 'Previous'}
-        className="absolute start-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#071D20]/55 hover:bg-[#168A8B] dark:hover:bg-[#2FB3B5] text-white dark:hover:text-[#072022] backdrop-blur-md border border-white/25 flex items-center justify-center transition-all duration-200 cursor-pointer shadow-md"
+        className="absolute start-2.5 sm:start-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#071D20]/55 hover:bg-[#168A8B] dark:hover:bg-[#2FB3B5] text-white dark:hover:text-[#072022] backdrop-blur-md border border-white/25 flex items-center justify-center transition-all duration-200 cursor-pointer shadow-md"
       >
         {isRtl ? (
-          <ChevronRight className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />
+          <ChevronRight className="h-4.5 w-4.5 sm:h-5 sm:w-5" strokeWidth={2.2} aria-hidden="true" />
         ) : (
-          <ChevronLeft className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />
+          <ChevronLeft className="h-4.5 w-4.5 sm:h-5 sm:w-5" strokeWidth={2.2} aria-hidden="true" />
         )}
       </button>
 
@@ -218,12 +218,12 @@ export function ExperienceCarousel() {
         onClick={goNext}
         aria-label={lang === 'ar' ? 'الصورة التالية' : 'Next photo'}
         title={lang === 'ar' ? 'التالية' : 'Next'}
-        className="absolute end-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#071D20]/55 hover:bg-[#168A8B] dark:hover:bg-[#2FB3B5] text-white dark:hover:text-[#072022] backdrop-blur-md border border-white/25 flex items-center justify-center transition-all duration-200 cursor-pointer shadow-md"
+        className="absolute end-2.5 sm:end-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#071D20]/55 hover:bg-[#168A8B] dark:hover:bg-[#2FB3B5] text-white dark:hover:text-[#072022] backdrop-blur-md border border-white/25 flex items-center justify-center transition-all duration-200 cursor-pointer shadow-md"
       >
         {isRtl ? (
-          <ChevronLeft className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />
+          <ChevronLeft className="h-4.5 w-4.5 sm:h-5 sm:w-5" strokeWidth={2.2} aria-hidden="true" />
         ) : (
-          <ChevronRight className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />
+          <ChevronRight className="h-4.5 w-4.5 sm:h-5 sm:w-5" strokeWidth={2.2} aria-hidden="true" />
         )}
       </button>
 

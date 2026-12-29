@@ -77,7 +77,7 @@ export function Hero({ onBookClick }: HeroProps) {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.06, ease: EASE_SETTLE }}
-              className="text-[clamp(2rem,3.9vw,3.4rem)] font-bold leading-[1.24] tracking-[-0.01em] text-[#132629] dark:text-[#EAF4F3] mb-5 lg:mb-6"
+              className="text-[clamp(1.75rem,3.9vw,3.4rem)] font-bold leading-[1.24] tracking-[-0.01em] text-[#132629] dark:text-[#EAF4F3] mb-5 lg:mb-6"
             >
               {copy.hero.titleStart}{' '}
               <span className="text-[#168A8B] dark:text-[#2FB3B5]">
@@ -141,7 +141,7 @@ export function Hero({ onBookClick }: HeroProps) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.08, ease: EASE_SETTLE }}
-            className="order-1 lg:order-2 lg:col-span-7 relative"
+            className="order-1 lg:order-2 lg:col-span-7 relative w-full max-w-2xl mx-auto lg:max-w-none"
           >
             <div
               className="pointer-events-none absolute -inset-3 sm:-inset-5"
@@ -180,15 +180,15 @@ export function Hero({ onBookClick }: HeroProps) {
             return (
               <div
                 key={item.icon}
-                className="card-elevated card-elevated-hover bg-white dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B]/60 dark:hover:border-[#2FB3B5]/60 rounded-2xl px-5 py-5 sm:px-6 sm:py-6 flex flex-col items-center lg:items-start text-center lg:text-start"
+                className="card-elevated card-elevated-hover bg-white dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B]/60 dark:hover:border-[#2FB3B5]/60 rounded-2xl px-3.5 py-4 sm:px-6 sm:py-6 flex flex-col items-center lg:items-start text-center lg:text-start"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#E6F6F5] dark:bg-[#163438] text-[#168A8B] dark:text-[#2FB3B5] flex items-center justify-center mb-3.5">
+                <div className="w-10 h-10 rounded-xl bg-[#E6F6F5] dark:bg-[#163438] text-[#168A8B] dark:text-[#2FB3B5] flex items-center justify-center mb-3 sm:mb-3.5">
                   <MetricIcon icon={item.icon} />
                 </div>
                 <p className="text-xl sm:text-[25px] font-bold text-[#132629] dark:text-[#EAF4F3] tabular-nums leading-tight">
                   <CountUpMetric key={`${item.icon}-${lang}`} value={loc.value} />
                 </p>
-                <p className="text-sm text-[#586E71] dark:text-[#8FB0B2] mt-1">{loc.label}</p>
+                <p className="text-[12.5px] sm:text-sm leading-snug text-[#586E71] dark:text-[#8FB0B2] mt-1">{loc.label}</p>
               </div>
             );
           })}

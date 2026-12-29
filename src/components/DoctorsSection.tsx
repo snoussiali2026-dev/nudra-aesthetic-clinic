@@ -15,7 +15,7 @@ export function DoctorsSection({ onConsultDoctor }: DoctorsSectionProps) {
   return (
     <section
       id="doctors"
-      className="surface-wave-bg py-16 sm:py-24"
+      className="surface-wave-bg py-16 sm:py-24 scroll-mt-16"
     >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
         <Reveal className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
@@ -38,7 +38,7 @@ export function DoctorsSection({ onConsultDoctor }: DoctorsSectionProps) {
             return (
               <Reveal key={doctor.id} delay={index * 0.08}>
                 <article className="card-elevated card-elevated-hover group h-full bg-white dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B] dark:hover:border-[#2FB3B5] rounded-[24px] overflow-hidden flex flex-col">
-                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#E3F3F2] dark:bg-[#142A2E]">
+                  <div className="relative aspect-[5/6] sm:aspect-[3/4] w-full overflow-hidden bg-[#E3F3F2] dark:bg-[#142A2E]">
                     <ImageWithFallback
                       src={doctor.image}
                       alt={loc.imageAlt}

@@ -20,16 +20,16 @@ export function Footer() {
 
   return (
     <>
-      <footer className="relative overflow-hidden bg-[#0E4D51] dark:bg-[#061012] text-[#EAF8F7] pt-14 pb-10 border-t border-transparent dark:border-[#1E3A3F]">
+      <footer className="relative overflow-hidden bg-[#0E4D51] dark:bg-[#061012] text-[#EAF8F7] pt-14 pb-24 lg:pb-10 border-t border-transparent dark:border-[#1E3A3F]">
         <div
           className="pattern-dots absolute top-8 end-8 w-36 h-28 opacity-35 pointer-events-none hidden md:block"
           aria-hidden="true"
         />
 
         <div className="relative max-w-[1200px] mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
-            <div className="md:col-span-4">
-              <div className="flex items-center gap-2.5 mb-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+            <div className="sm:col-span-2 lg:col-span-4">
+              <div className="flex flex-wrap items-center gap-2.5 mb-4">
                 <BrandLogo variant="footer" size={30} />
                 <span className="text-2xl font-bold text-white">{copy.brandAr}</span>
                 <span className="text-[#5CCFD1] font-light" aria-hidden="true">
@@ -62,7 +62,7 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="md:col-span-4">
+            <div className="lg:col-span-4">
               <h3 className="text-sm font-bold text-[#6CE0E2] mb-4">
                 {copy.footer.branchesHeading}
               </h3>
@@ -87,7 +87,7 @@ export function Footer() {
               </ul>
             </div>
 
-            <div className="md:col-span-4">
+            <div className="lg:col-span-4">
               <h3 className="text-sm font-bold text-[#6CE0E2] mb-4">
                 {copy.footer.linksHeading}
               </h3>
@@ -118,7 +118,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] text-[#C8E4E3]/80">
+          <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-start text-[13px] text-[#C8E4E3]/80">
             <p>{copy.footer.copyright}</p>
             <p>{copy.footer.demoNote}</p>
           </div>
@@ -131,9 +131,9 @@ export function Footer() {
         rel="noopener noreferrer"
         aria-label={copy.footer.floatingWaAria}
         title={copy.footer.floatingWaTitle}
-        className="fixed bottom-5 end-5 z-40 w-[56px] h-[56px] rounded-full bg-[#25D366] text-white border-2 border-white dark:border-[#091517] shadow-[0_10px_28px_rgba(37,211,102,0.42)] flex items-center justify-center hover:bg-[#1EBE5B] hover:scale-105 transition-all duration-200"
+        className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] end-4 sm:end-5 z-40 w-[50px] h-[50px] sm:w-[56px] sm:h-[56px] rounded-full bg-[#25D366] text-white border-2 border-white dark:border-[#091517] shadow-[0_10px_28px_rgba(37,211,102,0.42)] flex items-center justify-center hover:bg-[#1EBE5B] hover:scale-105 transition-all duration-200"
       >
-        <WhatsAppIcon className="h-7 w-7" />
+        <WhatsAppIcon className="h-6 w-6 sm:h-7 sm:w-7" />
       </a>
     </>
   );

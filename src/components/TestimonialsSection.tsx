@@ -12,7 +12,7 @@ export function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden bg-white dark:bg-[#0B191C] border-t border-[#D8EAE9]/70 dark:border-[#1E3A3F]/60 py-16 sm:py-24"
+      className="relative overflow-hidden bg-white dark:bg-[#0B191C] border-t border-[#D8EAE9]/70 dark:border-[#1E3A3F]/60 py-16 sm:py-24 scroll-mt-16"
     >
       <div
         className="pattern-dots absolute top-10 start-6 w-32 h-24 opacity-45 pointer-events-none hidden lg:block"
@@ -35,7 +35,7 @@ export function TestimonialsSection() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <div className="card-elevated inline-flex items-center gap-4 rounded-2xl bg-[#F5FBFB] dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] px-5 py-3.5">
+            <div className="card-elevated inline-flex items-center gap-3.5 sm:gap-4 rounded-2xl bg-[#F5FBFB] dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] px-4 py-3 sm:px-5 sm:py-3.5">
               <span className="text-3xl font-bold text-[#0E4D51] dark:text-[#EAF4F3] tabular-nums leading-none">
                 5.0
               </span>
@@ -66,8 +66,12 @@ export function TestimonialsSection() {
           {TESTIMONIALS.map((item, idx) => {
             const loc = getLocalizedTestimonial(item, lang);
             return (
-              <Reveal key={item.id} delay={idx * 0.05} className="h-full">
-                <article className="card-elevated card-elevated-hover h-full flex flex-col justify-between bg-[#F9FDFD] dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] rounded-[24px] p-6 sm:p-7">
+              <Reveal
+                key={item.id}
+                delay={idx * 0.05}
+                className="h-full md:last:col-span-2 lg:last:col-span-1"
+              >
+                <article className="card-elevated card-elevated-hover h-full flex flex-col justify-between bg-[#F9FDFD] dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] rounded-[24px] p-5 sm:p-7">
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-5">
                       <div
@@ -97,17 +101,17 @@ export function TestimonialsSection() {
                     </p>
                   </div>
 
-                  <footer className="mt-6 pt-5 border-t border-[#D8EAE9]/80 dark:border-[#1E3A3F] flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
+                  <footer className="mt-6 pt-5 border-t border-[#D8EAE9]/80 dark:border-[#1E3A3F] flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                       <div
-                        className="w-11 h-11 rounded-2xl bg-[#E3F3F2] dark:bg-[#143034] border border-[#CBE4E3] dark:border-[#21464B] flex items-center justify-center shrink-0 text-[15px] font-bold text-[#0E4D51] dark:text-[#7CE5E6]"
+                        className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#E3F3F2] dark:bg-[#143034] border border-[#CBE4E3] dark:border-[#21464B] flex items-center justify-center shrink-0 text-[14px] sm:text-[15px] font-bold text-[#0E4D51] dark:text-[#7CE5E6]"
                         aria-hidden="true"
                       >
                         {loc.initials}
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <h3 className="text-[15px] font-bold text-[#132629] dark:text-[#EAF4F3] truncate">
+                          <h3 className="text-[14.5px] sm:text-[15px] font-bold text-[#132629] dark:text-[#EAF4F3] truncate">
                             {loc.name}
                           </h3>
                           <BadgeCheck
@@ -116,14 +120,14 @@ export function TestimonialsSection() {
                             aria-label={copy.testimonials.verifiedAria}
                           />
                         </div>
-                        <p className="text-[12.5px] text-[#586E71] dark:text-[#8FB0B2] truncate mt-0.5">
+                        <p className="text-[12px] sm:text-[12.5px] text-[#586E71] dark:text-[#8FB0B2] truncate mt-0.5">
                           {lang === 'ar'
                             ? `${loc.service} · فرع ${loc.branch}`
                             : `${loc.service} · ${loc.branch}`}
                         </p>
                       </div>
                     </div>
-                    <span className="text-[12px] text-[#6B8487] dark:text-[#7E9FA1] whitespace-nowrap shrink-0">
+                    <span className="text-[11.5px] sm:text-[12px] text-[#6B8487] dark:text-[#7E9FA1] whitespace-nowrap shrink-0">
                       {loc.dateLabel}
                     </span>
                   </footer>

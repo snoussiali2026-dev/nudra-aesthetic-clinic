@@ -346,7 +346,7 @@ export function BookingSection({
                           key={b.name}
                           type="button"
                           onClick={() => setBranch(b.name)}
-                          className={`min-h-[46px] rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors duration-200 border cursor-pointer ${
+                          className={`min-h-[46px] rounded-xl px-2 sm:px-3 py-2.5 text-[13px] sm:text-sm font-semibold whitespace-nowrap transition-colors duration-200 border cursor-pointer ${
                             active
                               ? 'bg-[#168A8B] dark:bg-[#2FB3B5] text-white dark:text-[#072022] border-[#168A8B] dark:border-[#2FB3B5]'
                               : 'bg-white dark:bg-[#142A2E] text-[#132629] dark:text-[#EAF4F3] border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B] dark:hover:border-[#2FB3B5]'
@@ -567,7 +567,7 @@ export function BookingSection({
       <AnimatePresence>
         {confirmation && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
             role="dialog"
             aria-modal="true"
             aria-labelledby="booking-confirmed-title"
@@ -586,7 +586,7 @@ export function BookingSection({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 8 }}
               transition={{ duration: 0.28, ease: EASE_SETTLE }}
-              className="relative z-10 w-full max-w-lg rounded-[24px] bg-white dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] p-6 sm:p-8 shadow-[0_24px_60px_rgba(9,21,23,0.3)]"
+              className="relative z-10 w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-[24px] bg-white dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] p-5 sm:p-8 shadow-[0_24px_60px_rgba(9,21,23,0.3)]"
             >
               <button
                 type="button"
@@ -639,8 +639,8 @@ export function BookingSection({
                   </dd>
                 </div>
                 <div className="px-4 py-3 flex items-center justify-between gap-4">
-                  <dt className="text-[#586E71] dark:text-[#8FB0B2]">{copy.booking.summaryService}</dt>
-                  <dd className="font-medium text-[#132629] dark:text-[#EAF4F3] text-end">
+                  <dt className="text-[#586E71] dark:text-[#8FB0B2] shrink-0">{copy.booking.summaryService}</dt>
+                  <dd className="font-medium text-[#132629] dark:text-[#EAF4F3] text-end break-words min-w-0">
                     {confirmServiceName}
                   </dd>
                 </div>

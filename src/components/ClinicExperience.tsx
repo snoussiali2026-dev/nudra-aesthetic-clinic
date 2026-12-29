@@ -10,7 +10,7 @@ export function ClinicExperience() {
   return (
     <section
       id="experience"
-      className="py-16 sm:py-24 bg-white dark:bg-[#091517] border-y border-[#D8EAE9] dark:border-[#1E3A3F] relative overflow-hidden"
+      className="py-16 sm:py-24 bg-white dark:bg-[#091517] border-y border-[#D8EAE9] dark:border-[#1E3A3F] relative overflow-hidden scroll-mt-16"
     >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
@@ -27,7 +27,7 @@ export function ClinicExperience() {
               </p>
             </div>
 
-            <div className="relative">
+            <div className="relative w-full max-w-xl mx-auto lg:max-w-none lg:mx-0">
               <div
                 className="pattern-dots absolute -bottom-3 -start-3 w-24 h-20 rounded-lg pointer-events-none hidden sm:block"
                 aria-hidden="true"

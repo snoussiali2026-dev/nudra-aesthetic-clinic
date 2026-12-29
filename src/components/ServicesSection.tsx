@@ -96,7 +96,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
   return (
     <section
       id="services"
-      className="py-16 sm:py-24 bg-[#F7FCFC] dark:bg-[#0B191C] border-t border-[#D8EAE9] dark:border-[#1E3A3F]"
+      className="py-16 sm:py-24 bg-[#F7FCFC] dark:bg-[#0B191C] border-t border-[#D8EAE9] dark:border-[#1E3A3F] scroll-mt-16"
     >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
         <Reveal className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
@@ -113,28 +113,34 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
           </p>
         </Reveal>
 
-        {/* Quick category tiles with large, bold, vivid icons */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-3.5 sm:gap-4 mb-8">
-          {QUICK_CATEGORIES.map((category) => {
+        {/* Quick category tiles: 2+2+1 on mobile, balanced 3+2 on tablet, 5 across on desktop */}
+        <div className="grid grid-cols-2 sm:grid-cols-6 lg:grid-cols-5 gap-3 sm:gap-4 mb-8">
+          {QUICK_CATEGORIES.map((category, idx) => {
             const meta = CATEGORY_STYLE[category];
             const isSelected = activeTab === category;
+            const spanClass =
+              idx < 3
+                ? 'sm:col-span-2 lg:col-span-1'
+                : idx === 3
+                  ? 'sm:col-span-3 lg:col-span-1'
+                  : 'col-span-2 sm:col-span-3 lg:col-span-1';
             return (
               <button
                 key={category}
                 type="button"
                 onClick={() => setActiveTab((prev) => (prev === category ? 'الكل' : category))}
-                className={`card-elevated card-elevated-hover group flex flex-col items-center justify-center gap-3 rounded-2xl p-4 sm:p-5 border cursor-pointer last:col-span-2 md:last:col-span-1 ${
+                className={`card-elevated card-elevated-hover group flex flex-col items-center justify-center gap-2.5 sm:gap-3 rounded-2xl p-3.5 sm:p-5 border cursor-pointer ${spanClass} ${
                   isSelected
                     ? 'bg-white dark:bg-[#142A2E] border-[#168A8B] dark:border-[#2FB3B5]'
                     : 'bg-white dark:bg-[#0F2023] border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B]/60 dark:hover:border-[#2FB3B5]/60'
                 }`}
               >
                 <span
-                  className={`w-16 h-16 rounded-2xl flex items-center justify-center transition-transform duration-200 group-hover:scale-105 [&_svg]:h-8 [&_svg]:w-8 [&_svg]:stroke-[2.5] ${meta.tileBg} ${meta.iconColor}`}
+                  className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center transition-transform duration-200 group-hover:scale-105 [&_svg]:h-7 [&_svg]:w-7 sm:[&_svg]:h-8 sm:[&_svg]:w-8 [&_svg]:stroke-[2.5] ${meta.tileBg} ${meta.iconColor}`}
                 >
                   {meta.icon}
                 </span>
-                <span className="text-[14px] sm:text-[15px] font-semibold text-[#132629] dark:text-[#EAF4F3] text-center leading-snug">
+                <span className="text-[13.5px] sm:text-[15px] font-semibold text-[#132629] dark:text-[#EAF4F3] text-center leading-snug">
                   {getCategoryLabel(category, lang)}
                 </span>
               </button>
@@ -144,7 +150,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
 
         {/* Clean underline tabs */}
         <div
-          className="flex items-center gap-6 overflow-x-auto border-b border-[#D8EAE9] dark:border-[#1E3A3F] mb-9 -mx-5 px-5 sm:mx-0 sm:px-0"
+          className="flex items-center gap-5 sm:gap-6 overflow-x-auto border-b border-[#D8EAE9] dark:border-[#1E3A3F] mb-9 -mx-5 px-5 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           role="tablist"
           aria-label={copy.services.tablistAria}
         >
@@ -242,7 +248,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                       </p>
                     )}
 
-                    <div className="mt-5 pt-4 border-t border-white/20 flex items-center justify-between gap-4">
+                    <div className="mt-5 pt-4 border-t border-white/20 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                       <span className="inline-flex items-center gap-1.5 text-[13px] text-white/85 tabular-nums whitespace-nowrap">
                         <Clock
                           className="h-3.5 w-3.5 text-[#7CE5E6]"

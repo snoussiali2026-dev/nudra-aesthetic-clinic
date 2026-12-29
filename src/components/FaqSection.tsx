@@ -19,7 +19,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="surface-wave-bg py-16 sm:py-24"
+      className="surface-wave-bg py-16 sm:py-24 scroll-mt-16"
     >
       <div className="max-w-[900px] mx-auto px-5 sm:px-8">
         <Reveal className="text-center mb-12">
@@ -42,9 +42,9 @@ export function FaqSection() {
                   onClick={() => toggle(item.id)}
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${item.id}`}
-                  className="w-full px-6 sm:px-8 py-5 sm:py-6 flex items-center justify-between gap-4 text-start hover:bg-[#F5FBFB] dark:hover:bg-[#142A2E] transition-colors cursor-pointer"
+                  className="w-full px-4 sm:px-8 py-4 sm:py-6 flex items-center justify-between gap-3 sm:gap-4 text-start hover:bg-[#F5FBFB] dark:hover:bg-[#142A2E] transition-colors cursor-pointer"
                 >
-                  <span className="text-[16px] sm:text-[17px] font-bold text-[#132629] dark:text-[#EAF4F3] leading-snug">
+                  <span className="text-[15px] sm:text-[17px] font-bold text-[#132629] dark:text-[#EAF4F3] leading-snug">
                     {loc.question}
                   </span>
                   <motion.span
@@ -72,7 +72,7 @@ export function FaqSection() {
                       transition={{ duration: 0.28, ease: EASE_SETTLE }}
                       className="overflow-hidden"
                     >
-                      <p className="px-6 sm:px-8 pb-6 text-[15px] leading-[1.85] text-[#586E71] dark:text-[#8FB0B2] max-w-2xl">
+                      <p className="px-4 sm:px-8 pb-5 sm:pb-6 text-[14.5px] sm:text-[15px] leading-[1.82] text-[#586E71] dark:text-[#8FB0B2] max-w-2xl">
                         {loc.answer}
                       </p>
                     </motion.div>
